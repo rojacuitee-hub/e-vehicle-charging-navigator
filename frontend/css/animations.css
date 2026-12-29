@@ -1,7 +1,0 @@
-button,.btn,article{transition:transform .15s,border-color .15s,box-shadow .15s}
-button:hover,.btn:hover,article:hover{transform:translateY(-2px);border-color:var(--g)}
-.me{width:18px;height:18px;border-radius:50%;background:#2563eb;border:3px solid #fff;animation:pulse 1.8s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 #2563eb88}100%{box-shadow:0 0 0 18px #2563eb00}}
-.sk{height:130px;flex-shrink:0;border-radius:16px;background:linear-gradient(90deg,#e6eeeb,#fff,#e6eeeb);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
-@keyframes shimmer{to{background-position:-200% 0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
