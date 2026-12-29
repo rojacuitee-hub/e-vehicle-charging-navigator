@@ -1,0 +1,14 @@
+/* Desktop is the default layout in style.css */
+@media(max-width:1000px){
+ .work{grid-template-columns:1fr}
+ #map{height:420px;order:-1}
+ #list{height:auto}
+}
+@media(max-width:640px){
+ #menu{display:block}
+ #links{display:none;width:100%;flex-direction:column;gap:12px;padding-top:12px}
+ #links.open{display:flex}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .filters>*,header input,header button{width:100%}
+ #map{height:320px}
+}

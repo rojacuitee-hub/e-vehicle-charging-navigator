@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChargeFinder – Smart EV Charging Station Locator</title>
+<link rel="icon" href="assets/icons/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<nav>
+<b><i data-lucide="zap"></i> ChargeFinder</b>
+<button id="menu" aria-label="Menu" aria-expanded="false"><i data-lucide="menu"></i></button>
+<div id="links"><a href="#top">Home</a><a href="#explore" id="navAll">Explore stations</a><a href="#explore" id="navFav">Favourites</a><a href="#about">About</a></div>
+</nav>
+<header id="top">
+<h1>Find your next EV charging station</h1>
+<p>Discover nearby charging stations and power your journey.</p>
+<form class="row" id="form">
+<input id="place" placeholder="Search a city, area or address" aria-label="Location">
+<button><i data-lucide="search"></i> Search location</button>
+<button type="button" class="pri" id="detect"><i data-lucide="locate-fixed"></i> Detect my location</button>
+</form>
+</header>
+<main id="explore">
+<div class="stats" id="stats"></div>
+<div class="row filters">
+<select id="radius" aria-label="Distance"><option value="5">Within 5 km</option><option value="10" selected>Within 10 km</option><option value="20">Within 20 km</option><option value="50">Within 50 km</option></select>
+<select id="plug" aria-label="Connector"><option value="">All connectors</option><option>CCS2</option><option>Type 2</option><option>CHAdeMO</option></select>
+<select id="speed" aria-label="Speed"><option value="0">Any speed</option><option value="22">22 kW or more</option><option value="50">50 kW or more</option></select>
+<input id="q" placeholder="Filter by station name" aria-label="Station name">
+</div>
+<p id="msg" role="status">Detect your location or search for a place to start.</p>
+<div class="work"><div id="list"></div><div id="map"></div></div>
+</main>
+<section class="box" id="calc">
+<h3>Range calculator</h3>
+<label>Battery (kWh) <input type="number" id="cap" value="40" min="0"></label>
+<label>Charge (%) <input type="number" id="soc" value="50" min="0" max="100"></label>
+<label>km per kWh <input type="number" id="eff" value="7" min="0" step="0.1"></label>
+<label>Price per kWh (₹) <input type="number" id="rate" value="20" min="0"></label>
+<output id="result"></output>
+</section>
+<footer id="about">Station data comes from OpenStreetMap contributors and may be incomplete. Live availability is not provided. Distances are straight-line.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+<script src="js/map.js"></script>
+<script src="js/favourites.js"></script>
+<script src="js/filters.js"></script>
+<script src="js/stations.js"></script>
+<script src="js/location.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

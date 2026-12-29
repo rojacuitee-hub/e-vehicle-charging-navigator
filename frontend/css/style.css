@@ -1,0 +1,36 @@
+:root{--g:#059669;--ink:#06352a;--bg:#f4f7f6;--line:#dbe7e2;--mute:#5d746d}
+*{box-sizing:border-box;margin:0}
+body{font:14px/1.55 Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+nav,header,main,footer{padding:16px clamp(16px,4vw,48px)}
+nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff;border-bottom:1px solid var(--line)}
+nav b{font-size:18px;color:var(--g)}
+#links{display:flex;gap:24px}
+#links a{color:var(--ink);text-decoration:none}
+#menu{display:none}
+svg.lucide{width:18px;height:18px;vertical-align:-3px}
+header{background:linear-gradient(135deg,#06352a,#047857);color:#fff;padding-block:44px}
+h1{font-size:clamp(26px,4vw,42px);line-height:1.2;font-weight:600}
+h3{font-size:15px;font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+header .row{margin-top:20px}
+input,select,button,.btn{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+button,.btn{cursor:pointer;font-weight:500;text-decoration:none}
+.pri{background:var(--g);border-color:var(--g);color:#fff}
+:focus-visible{outline:3px solid #34d399;outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stats div,article,.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 6px 18px #06352a0d}
+.stats strong{display:block;font-size:26px;color:var(--g)}
+#msg,footer,small{color:var(--mute)}
+#msg{margin:10px 0}
+.work{display:grid;grid-template-columns:minmax(300px,1fr) 1.6fr;gap:16px}
+#list{height:620px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+#map{height:620px;border-radius:16px;z-index:0}
+article{flex-shrink:0;cursor:pointer}
+article.on{border:2px solid var(--g);background:#ecfdf5}
+.tag{display:inline-block;background:#d1fae5;border-radius:6px;padding:2px 8px;margin:6px 6px 6px 0;font-size:12px}
+.tag.u{background:#eef1f0}
+.pin{width:30px;height:30px;border-radius:50%;background:var(--g);border:2px solid #fff;color:#fff;display:grid;place-items:center}
+#calc{margin:16px clamp(16px,4vw,48px);display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+#calc h3,#calc output{width:100%}
+#calc input{width:100px}
+output{font-size:18px;font-weight:600;color:var(--g)}
