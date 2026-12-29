@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChargeFinder – Public EV Charging Station Finder</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <aside id="sidebar">
+    <h1><i class="fa-solid fa-charging-station"></i> ChargeFinder</h1>
+    <nav>
+      <button class="nav active" data-tab="stations"><i class="fa-solid fa-map-location-dot"></i> Stations</button>
+      <button class="nav" data-tab="range"><i class="fa-solid fa-road"></i> Range finder</button>
+      <button class="nav" data-tab="cost"><i class="fa-solid fa-indian-rupee-sign"></i> Cost calculator</button>
+      <button class="nav" data-tab="favourites"><i class="fa-solid fa-star"></i> Favourites</button>
+    </nav>
+    <p class="note">All stations are fictional demo data.</p>
+  </aside>
+
+  <main>
+    <header>
+      <button id="menu" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+      <input id="search" type="search" placeholder="Search name or area" aria-label="Search stations">
+      <button id="locate" class="primary"><i class="fa-solid fa-location-crosshairs"></i> My location</button>
+    </header>
+
+    <section class="stats">
+      <div class="card"><b id="statTotal">0</b>Shown</div>
+      <div class="card"><b id="statAvailable">0</b>Available</div>
+      <div class="card"><b id="statFast">0</b>Fast chargers</div>
+      <div class="card"><b id="statFav">0</b>Favourites</div>
+    </section>
+
+    <section class="filters card">
+      <label><input type="checkbox" class="connector" value="CCS2"> CCS2</label>
+      <label><input type="checkbox" class="connector" value="Type 2"> Type 2</label>
+      <label><input type="checkbox" class="connector" value="CHAdeMO"> CHAdeMO</label>
+      <label><input type="checkbox" id="onlyAvailable"> Available</label>
+      <label><input type="checkbox" id="onlyFast"> Fast (50 kW+)</label>
+      <button id="reset">Reset filters</button>
+    </section>
+
+    <p id="status" role="status">Distances are from Chengalpattu until you share your location.</p>
+
+    <div class="workspace">
+      <div>
+        <div id="map"></div>
+        <p class="legend"><span class="dot available"></span>Available <span class="dot occupied"></span>Occupied <span class="dot offline"></span>Offline</p>
+      </div>
+
+      <div class="panel">
+        <form id="rangeForm" class="card tab" data-tab="range" hidden>
+          <h2>Battery range finder</h2>
+          <label>Battery capacity (kWh)<input name="capacity" type="number" min="1" max="200" step="0.1" value="40" required></label>
+          <label>Current battery (%)<input name="percent" type="number" min="0" max="100" value="30" required></label>
+          <label>Efficiency (km per kWh)<input name="efficiency" type="number" min="1" max="20" step="0.1" value="7" required></label>
+          <button class="primary">Find reachable stations</button>
+          <p id="rangeResult" class="result"></p>
+        </form>
+
+        <form id="costForm" class="card tab" data-tab="cost" hidden>
+          <h2>Charging cost calculator</h2>
+          <label>Battery capacity (kWh)<input name="capacity" type="number" min="1" max="200" step="0.1" value="40" required></label>
+          <label>Current battery (%)<input name="current" type="number" min="0" max="100" value="20" required></label>
+          <label>Target battery (%)<input name="target" type="number" min="0" max="100" value="80" required></label>
+          <label>Price per kWh (₹)<input name="price" type="number" min="0" step="0.5" value="20" required></label>
+          <button class="primary">Calculate cost</button>
+          <p id="costResult" class="result"></p>
+        </form>
+
+        <div id="list"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Order matters: each file uses the ones above it -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/stations.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/location.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
